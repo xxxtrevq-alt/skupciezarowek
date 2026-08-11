@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skup Aut Ciężarowych Śląsk | Gotówka od ręki</title>
+<meta name="description" content="Skup samochodów ciężarowych, ciągników siodłowych, naczep i TIR-ów na Śląsku. Najwyższe ceny, dojazd do klienta, gotówka od ręki. Działamy na terenie całego Śląska i całej Polski.">
+<style>
+  :root{
+    --yellow:#F2B705;
+    --yellow-light:#FFD23F;
+    --black:#111111;
+    --dark:#1a1a1a;
+    --gray:#2a2a2a;
+    --light-gray:#f4f4f4;
+    --white:#ffffff;
+    --text-muted:#bdbdbd;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Segoe UI',Tahoma,Arial,sans-serif;
+    color:var(--black);
+    background:var(--white);
+    overflow-x:hidden;
+    line-height:1.6;
+  }
+  h1,h2,h3{line-height:1.15;font-weight:800;letter-spacing:-0.5px;}
+  a{text-decoration:none;color:inherit;}
+  .container{max-width:1200px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- NAVBAR ---------- */
+  header{
+    position:fixed;top:0;left:0;width:100%;z-index:1000;
+    background:rgba(17,17,17,0.92);
+    backdrop-filter:blur(10px);
+    transition:padding .3s ease, background .3s ease;
+    border-bottom:2px solid transparent;
+  }
+  header.scrolled{padding:0;border-bottom:2px solid var(--yellow);}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:74px;}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:900;font-size:1.05rem;color:var(--white);line-height:1.1;}
+  .logo-mark{
+    width:46px;height:46px;border-radius:10px;
+    background:var(--yellow);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 14px rgba(242,183,5,.4);
+  }
+  .logo-mark svg{width:30px;height:30px;}
+  .logo span{color:var(--yellow);}
+  .nav-links{display:flex;gap:6px;align-items:center;}
+  .nav-links a{
+    color:var(--white);padding:10px 16px;border-radius:8px;font-weight:600;font-size:.95rem;
+    position:relative;transition:color .25s;
+  }
+  .nav-links a::after{
+    content:'';position:absolute;left:16px;right:16px;bottom:6px;height:2px;
+    background:var(--yellow);transform:scaleX(0);transform-origin:left;transition:transform .3s;
+  }
+  .nav-links a:hover{color:var(--yellow);}
+  .nav-links a:hover::after{transform:scaleX(1);}
+  .nav-cta{
+    background:var(--yellow);color:var(--black)!important;font-weight:800;
+    padding:11px 22px;border-radius:8px;margin-left:8px;
+    transition:transform .2s, box-shadow .2s;
+  }
+  .nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(242,183,5,.45);}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+  .burger span{width:26px;height:3px;background:var(--white);border-radius:3px;transition:.3s;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;min-height:100vh;display:flex;align-items:center;
+    background:
+      linear-gradient(115deg,var(--black) 0%,var(--black) 46%,var(--yellow) 46%,var(--yellow) 100%);
+    overflow:hidden;
+  }
+  .hero-bg-text{
+    position:absolute;font-size:22vw;font-weight:900;color:rgba(255,255,255,.04);
+    white-space:nowrap;top:50%;left:50%;transform:translate(-50%,-50%);
+    letter-spacing:-1vw;z-index:0;pointer-events:none;user-select:none;
+  }
+  .hero .container{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;width:100%;padding-top:90px;}
+  .hero-content{color:var(--white);}
+  .hero-eyebrow{
+    display:inline-block;background:var(--yellow);color:var(--black);
+    font-weight:800;font-size:.8rem;letter-spacing:1px;text-transform:uppercase;
+    padding:7px 16px;border-radius:30px;margin-bottom:22px;
+    animation:fadeUp .7s ease both;
+  }
+  .hero h1{font-size:3.4rem;margin-bottom:18px;animation:fadeUp .7s .1s ease both;}
+  .hero h1 .hl{
+    color:var(--yellow);background:var(--black);
+    padding:2px 12px;border-radius:8px;display:inline-block;
+    box-shadow:0 6px 16px rgba(0,0,0,.25);
+  }
+  .hero p.lead{font-size:1.2rem;color:var(--text-muted);max-width:520px;margin-bottom:32px;animation:fadeUp .7s .2s ease both;}
+  .hero-btns{display:flex;gap:16px;flex-wrap:wrap;animation:fadeUp .7s .3s ease both;}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1rem;
+    padding:15px 30px;border-radius:10px;cursor:pointer;border:none;transition:transform .2s,box-shadow .25s;
+  }
+  .btn-primary{background:var(--yellow);color:var(--black);box-shadow:0 8px 24px rgba(242,183,5,.4);}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(242,183,5,.55);}
+  .btn-outline{background:transparent;color:var(--white);border:2px solid rgba(255,255,255,.35);}
+  .btn-outline:hover{border-color:var(--yellow);color:var(--yellow);transform:translateY(-3px);}
+  .hero-truck{position:relative;z-index:2;animation:truckIn 1s .2s cubic-bezier(.2,.8,.2,1) both;}
+  .hero-truck img{width:100%;border-radius:16px;filter:drop-shadow(0 30px 50px rgba(0,0,0,.4));}
+  .hero-truck .badge{
+    position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);
+    background:var(--black);color:var(--white);padding:12px 26px;border-radius:50px;
+    font-weight:800;box-shadow:0 12px 30px rgba(0,0,0,.35);border:2px solid var(--yellow);
+    white-space:nowrap;
+  }
+  .hero-truck .badge b{color:var(--yellow);}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:none;}}
+  @keyframes truckIn{from{opacity:0;transform:translateX(60px) scale(.95);}to{opacity:1;transform:none;}}
+
+  /* ---------- MARQUEE ---------- */
+  .marquee{background:var(--yellow);overflow:hidden;padding:14px 0;border-top:3px solid var(--black);border-bottom:3px solid var(--black);}
+  .marquee-track{display:flex;gap:60px;white-space:nowrap;animation:scroll 22s linear infinite;width:max-content;}
+  .marquee-track span{font-weight:900;font-size:1.1rem;color:var(--black);text-transform:uppercase;letter-spacing:1px;display:flex;align-items:center;gap:60px;}
+  .marquee-track span::after{content:'★';color:var(--black);}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{padding:96px 0;}
+  .section-tag{display:inline-block;color:var(--yellow);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:.85rem;margin-bottom:12px;}
+  .section-head{max-width:640px;margin-bottom:54px;}
+  .section-head h2{font-size:2.5rem;margin-bottom:14px;}
+  .section-head.center{margin-left:auto;margin-right:auto;text-align:center;}
+  .muted{color:#555;}
+
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease;}
+  .reveal.show{opacity:1;transform:none;}
+
+  /* ---------- OFERTA ---------- */
+  .offer{background:var(--light-gray);}
+  .offer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .offer-card{
+    background:var(--white);border-radius:16px;padding:34px 28px;
+    border:1px solid #e6e6e6;transition:transform .3s,box-shadow .3s,border-color .3s;position:relative;overflow:hidden;
+  }
+  .offer-card::before{content:'';position:absolute;top:0;left:0;width:0;height:5px;background:var(--yellow);transition:width .4s;}
+  .offer-card:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(0,0,0,.12);border-color:var(--yellow);}
+  .offer-card:hover::before{width:100%;}
+  .offer-icon{
+    width:62px;height:62px;border-radius:14px;background:var(--black);
+    display:flex;align-items:center;justify-content:center;margin-bottom:20px;transition:background .3s;
+  }
+  .offer-card:hover .offer-icon{background:var(--yellow);}
+  .offer-icon svg{width:32px;height:32px;stroke:var(--yellow);transition:stroke .3s;}
+  .offer-card:hover .offer-icon svg{stroke:var(--black);}
+  .offer-card h3{font-size:1.25rem;margin-bottom:10px;}
+  .offer-card p{color:#555;font-size:.97rem;}
+
+  /* ---------- STATS ---------- */
+  .stats{background:var(--black);color:var(--white);}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;text-align:center;}
+  .stat .num{font-size:3rem;font-weight:900;color:var(--yellow);line-height:1;}
+  .stat .lbl{color:var(--text-muted);margin-top:8px;font-weight:600;text-transform:uppercase;font-size:.85rem;letter-spacing:1px;}
+
+  /* ---------- O NAS ---------- */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center;}
+  .about-img{position:relative;border-radius:18px;overflow:hidden;}
+  .about-img img{width:100%;display:block;border-radius:18px;}
+  .about-img .frame{position:absolute;inset:14px;border:2px solid var(--yellow);border-radius:14px;pointer-events:none;}
+  .about ul{list-style:none;margin-top:22px;display:grid;gap:14px;}
+  .about ul li{display:flex;gap:12px;align-items:flex-start;font-weight:600;}
+  .about ul li svg{width:24px;height:24px;flex-shrink:0;stroke:var(--yellow);margin-top:2px;}
+
+  /* ---------- SKUP / WHAT ---------- */
+  .what{background:var(--light-gray);}
+  .what-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  .what-item{background:var(--white);border-radius:14px;padding:26px 20px;text-align:center;border:1px solid #e6e6e6;transition:transform .3s,background .3s;}
+  .what-item:hover{transform:translateY(-6px);background:var(--black);}
+  .what-item:hover h4,.what-item:hover p{color:var(--white);}
+  .what-item .ico{font-size:2rem;margin-bottom:10px;}
+  .what-item h4{font-size:1.05rem;margin-bottom:4px;transition:color .3s;}
+  .what-item p{color:#777;font-size:.85rem;transition:color .3s;}
+
+  /* ---------- STEPS ---------- */
+  .steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:step;}
+  .step{position:relative;padding:30px 24px 24px;background:var(--white);border-radius:16px;border:1px solid #e6e6e6;}
+  .step::before{
+    counter-increment:step;content:counter(step);
+    position:absolute;top:-22px;left:24px;width:46px;height:46px;border-radius:12px;
+    background:var(--yellow);color:var(--black);font-weight:900;font-size:1.3rem;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(242,183,5,.4);
+  }
+  .step h4{margin:14px 0 8px;font-size:1.15rem;}
+  .step p{color:#555;font-size:.95rem;}
+
+  /* ---------- FORM / CTA ---------- */
+  .quote{background:var(--black);color:var(--white);position:relative;overflow:hidden;}
+  .quote::after{content:'TIR';position:absolute;font-size:20vw;font-weight:900;color:rgba(255,255,255,.03);right:-2%;top:50%;transform:translateY(-50%);pointer-events:none;}
+  .quote-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:54px;align-items:center;position:relative;z-index:2;}
+  .quote h2{font-size:2.6rem;margin-bottom:16px;}
+  .quote h2 .hl{color:var(--yellow);}
+  .quote p{color:var(--text-muted);margin-bottom:24px;}
+  .quote .phone-big{font-size:2.1rem;font-weight:900;color:var(--yellow);display:inline-flex;align-items:center;gap:12px;}
+  form{background:var(--white);border-radius:18px;padding:34px;color:var(--black);box-shadow:0 30px 60px rgba(0,0,0,.4);}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+  form label{font-weight:700;font-size:.85rem;display:block;margin-bottom:6px;}
+  form input,form select,form textarea{
+    width:100%;padding:12px 14px;border:2px solid #e2e2e2;border-radius:10px;font-size:.95rem;font-family:inherit;
+    transition:border-color .25s;
+  }
+  form input:focus,form select:focus,form textarea:focus{outline:none;border-color:var(--yellow);}
+  form .full{margin-bottom:14px;}
+  form button{width:100%;justify-content:center;margin-top:6px;}
+  .form-note{font-size:.78rem;color:#888;margin-top:12px;text-align:center;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:#0c0c0c;color:var(--text-muted);padding:60px 0 26px;}
+  .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+  .footer-logo{display:flex;align-items:center;gap:12px;font-weight:900;font-size:1.3rem;color:var(--white);margin-bottom:16px;}
+  .footer-logo .logo-mark{width:42px;height:42px;}
+  .footer-logo span{color:var(--yellow);}
+  footer h4{color:var(--white);margin-bottom:16px;font-size:1.05rem;}
+  footer a{display:block;padding:5px 0;transition:color .2s;}
+  footer a:hover{color:var(--yellow);}
+  .footer-bottom{border-top:1px solid #222;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.85rem;}
+  .footer-bottom a:hover{color:var(--yellow);}
+
+  /* float call btn */
+  .float-call{position:fixed;bottom:24px;right:24px;z-index:900;background:var(--yellow);color:var(--black);
+    width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 24px rgba(242,183,5,.5);animation:pulse 2s infinite;}
+  .float-call svg{width:28px;height:28px;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(242,183,5,.55);}70%{box-shadow:0 0 0 18px rgba(242,183,5,0);}100%{box-shadow:0 0 0 0 rgba(242,183,5,0);}}
+
+  /* consent checkbox */
+  .consent{display:flex;gap:10px;align-items:flex-start;margin:4px 0 8px;font-size:.82rem;color:#555;line-height:1.5;cursor:pointer;}
+  .consent input{width:auto;margin-top:3px;flex-shrink:0;accent-color:var(--yellow);width:18px;height:18px;}
+  .consent a{color:#b8890a;text-decoration:underline;}
+
+  /* cookie banner */
+  .cookie-banner{
+    position:fixed;bottom:0;left:0;width:100%;z-index:1200;background:var(--black);color:#eee;
+    padding:18px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:center;
+    box-shadow:0 -6px 24px rgba(0,0,0,.3);transform:translateY(110%);transition:transform .5s ease;border-top:3px solid var(--yellow);
+  }
+  .cookie-banner.show{transform:none;}
+  .cookie-banner p{margin:0;font-size:.88rem;max-width:640px;color:#cfcfcf;}
+  .cookie-banner p a{color:var(--yellow);text-decoration:underline;}
+  .cookie-banner .cookie-btns{display:flex;gap:10px;flex-shrink:0;}
+  .cookie-banner button{border:none;cursor:pointer;font-weight:800;padding:11px 22px;border-radius:8px;font-size:.9rem;transition:transform .2s;}
+  .cookie-banner button:hover{transform:translateY(-2px);}
+  .btn-accept{background:var(--yellow);color:var(--black);}
+  .btn-decline{background:transparent;color:#ccc;border:2px solid #444!important;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:900px){
+    .nav-links{position:fixed;top:74px;right:0;background:var(--black);flex-direction:column;width:240px;
+      padding:18px;gap:4px;transform:translateX(110%);transition:transform .35s;height:calc(100vh - 74px);align-items:stretch;}
+    .nav-links.open{transform:none;}
+    .burger{display:flex;}
+    .hero .container{grid-template-columns:1fr;text-align:center;}
+    .hero-content p.lead{margin-left:auto;margin-right:auto;}
+    .hero-btns{justify-content:center;}
+    .hero h1{font-size:2.4rem;}
+    .hero{background:linear-gradient(160deg,var(--black) 0%,var(--black) 60%,var(--yellow) 60%,var(--yellow) 100%);}
+    .offer-grid,.stats-grid,.what-grid,.steps-grid,.about-grid,.quote-grid,.footer-grid{grid-template-columns:1fr;}
+    .stats-grid{grid-template-columns:repeat(2,1fr);}
+    .what-grid{grid-template-columns:repeat(2,1fr);}
+    .form-row{grid-template-columns:1fr;}
+    .section-head h2,.quote h2{font-size:2rem;}
+  }
+  @media(max-width:560px){
+    .container{padding:0 18px;}
+    section{padding:64px 0;}
+    .logo{font-size:.92rem;}
+    .hero h1{font-size:1.95rem;}
+    .hero p.lead{font-size:1.05rem;}
+    .hero-btns .btn{width:100%;justify-content:center;}
+    .hero-truck .badge{font-size:.82rem;padding:10px 16px;white-space:normal;text-align:center;width:88%;}
+    .stats-grid,.what-grid{grid-template-columns:1fr;}
+    .stat .num{font-size:2.6rem;}
+    .section-head h2,.quote h2{font-size:1.7rem;}
+    .phone-big{font-size:1.5rem;word-break:break-word;}
+    form{padding:24px 20px;}
+    .quote a[href^="mailto"],.footer-grid a{word-break:break-word;}
+    footer .footer-logo{font-size:1.05rem;}
+    /* baner cookies: pełna szerokość przycisków, żeby nie nachodziły */
+    .cookie-banner{padding:16px;gap:12px;}
+    .cookie-banner .cookie-btns{width:100%;}
+    .cookie-banner .cookie-btns button{flex:1;}
+    /* przycisk telefonu wyżej, by nie kolidował z banerem */
+    .float-call{bottom:18px;right:18px;width:56px;height:56px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header id="header">
+  <div class="container nav">
+    <a href="#hero" class="logo">
+      <span class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      </span>
+      Skup Aut Ciężarowych <span>Śląsk</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#oferta">Oferta</a>
+      <a href="#skup">Co skupujemy</a>
+      <a href="#onas">O nas</a>
+      <a href="#jak">Jak działamy</a>
+      <a href="#kontakt" class="nav-cta">Zadzwoń teraz</a>
+    </nav>
+    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg-text">CIĘŻAROWE</div>
+  <div class="container">
+    <div class="hero-content">
+      <span class="hero-eyebrow">Skup aut ciężarowych • Śląsk i okolice</span>
+      <h1>Sprzedaj <span class="hl">ciężarówkę</span> szybko i za najlepszą cenę</h1>
+      <p class="lead">Skupujemy ciągniki siodłowe, naczepy, TIR-y i auta dostawcze — w każdym stanie. Bezpłatna wycena, dojazd do klienta i gotówka od ręki.</p>
+      <div class="hero-btns">
+        <a href="#kontakt" class="btn btn-primary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.81.36 1.6.7 2.34a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.74-1.27a2 2 0 0 1 2.11-.45c.74.34 1.53.57 2.34.7A2 2 0 0 1 22 16.92z"/></svg>
+          Darmowa wycena
+        </a>
+        <a href="#skup" class="btn btn-outline">Co skupujemy?</a>
+      </div>
+    </div>
+    <div class="hero-truck">
+      <img src="truck.jpg" alt="Samochód ciężarowy MAN — skup aut ciężarowych">
+      <div class="badge">Wycena nawet w <b>15 minut</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Ciągniki siodłowe</span><span>Naczepy</span><span>TIR-y</span><span>Auta dostawcze</span><span>Wywrotki</span><span>Chłodnie</span><span>Powypadkowe</span><span>Bez przeglądu</span>
+    <span>Ciągniki siodłowe</span><span>Naczepy</span><span>TIR-y</span><span>Auta dostawcze</span><span>Wywrotki</span><span>Chłodnie</span><span>Powypadkowe</span><span>Bez przeglądu</span>
+  </div>
+</div>
+
+<!-- OFERTA -->
+<section class="offer" id="oferta">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="section-tag">Dlaczego my</span>
+      <h2>Skup ciężarówek bez nerwów i czekania</h2>
+      <p class="muted">Załatwiamy wszystko od A do Z. Ty tylko odbierasz gotówkę.</p>
+    </div>
+    <div class="offer-grid">
+      <div class="offer-card reveal">
+        <div class="offer-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <h3>Bezpłatna wycena</h3>
+        <p>Wycena ciężarówki jest zawsze darmowa i bez zobowiązań — często tego samego dnia.</p>
+      </div>
+      <div class="offer-card reveal">
+        <div class="offer-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg></div>
+        <h3>Sprawne formalności</h3>
+        <p>Umowę, wyrejestrowanie i całą papierologię bierzemy na siebie. Zero biegania po urzędach.</p>
+      </div>
+      <div class="offer-card reveal">
+        <div class="offer-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+        <h3>Dojazd do klienta</h3>
+        <p>Przyjeżdżamy pod wskazany adres na Śląsku i w sąsiednich województwach — Ty nie musisz nigdzie jechać.</p>
+      </div>
+      <div class="offer-card reveal">
+        <div class="offer-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H3V5h13v12h-2M9 17h6"/><path d="M16 9h3l2 3v5h-5z"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg></div>
+        <h3>Odbiór pojazdu</h3>
+        <p>Niesprawną lub powypadkową ciężarówkę odbieramy lawetą — bez dodatkowych kosztów.</p>
+      </div>
+      <div class="offer-card reveal">
+        <div class="offer-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+        <h3>Wycena w ten sam dzień</h3>
+        <p>Zadzwoń rano — często jeszcze tego samego dnia podajemy konkretną kwotę i finalizujemy transakcję.</p>
+      </div>
+      <div class="offer-card reveal">
+        <div class="offer-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h3>Dopasujemy się do Ciebie</h3>
+        <p>Elastyczne terminy i forma płatności. Pracujemy tak, jak jest wygodnie dla Ciebie.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat reveal"><div class="num" data-target="15">0</div><div class="lbl">lat doświadczenia</div></div>
+      <div class="stat reveal"><div class="num" data-target="4200" data-suffix="+">0</div><div class="lbl">skupionych pojazdów</div></div>
+      <div class="stat reveal"><div class="num" data-target="24" data-suffix="h">0</div><div class="lbl">szybki kontakt</div></div>
+      <div class="stat reveal"><div class="num" data-target="100" data-suffix="%">0</div><div class="lbl">bezpieczna umowa</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CO SKUPUJEMY -->
+<section class="what" id="skup">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="section-tag">Co skupujemy</span>
+      <h2>Każda ciężarówka nas interesuje</h2>
+      <p class="muted">Sprawne, niesprawne, powypadkowe, bez przeglądu, z długiem w leasingu — wyceniamy wszystko.</p>
+    </div>
+    <div class="what-grid">
+      <div class="what-item reveal"><div class="ico">🚛</div><h4>Ciągniki siodłowe</h4><p>MAN, Scania, Volvo, DAF, Mercedes, Iveco, Renault</p></div>
+      <div class="what-item reveal"><div class="ico">📦</div><h4>Naczepy i przyczepy</h4><p>Plandeki, chłodnie, wywrotki, kontenery</p></div>
+      <div class="what-item reveal"><div class="ico">🚐</div><h4>Auta dostawcze</h4><p>Busy, kontenery, izotermy do 3,5–12 t</p></div>
+      <div class="what-item reveal"><div class="ico">🛠️</div><h4>Powypadkowe</h4><p>Uszkodzone, niejezdne, do remontu — odbiór lawetą</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- O NAS -->
+<section class="about" id="onas">
+  <div class="container about-grid">
+    <div class="about-img reveal">
+      <img src="truck.jpg" alt="Skup samochodów ciężarowych">
+      <div class="frame"></div>
+    </div>
+    <div class="reveal">
+      <span class="section-tag">O nas</span>
+      <h2 style="font-size:2.4rem;margin-bottom:14px;">Wiele lat na rynku skupu ciężarówek</h2>
+      <p class="muted">Od kilkunastu lat zajmujemy się skupem samochodów ciężarowych i naczep w całej Polsce. Znamy realną wartość pojazdów użytkowych, dlatego nasze wyceny są uczciwe, a transakcje bezpieczne i szybkie.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Najwyższe ceny w regionie i konkretna kwota od ręki</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Gotówka przy odbiorze lub natychmiastowy przelew</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Dojazd i odbiór pojazdu na terenie całego kraju</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Pełna obsługa formalności i bezpieczna umowa</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- JAK DZIAŁAMY -->
+<section id="jak">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="section-tag">Jak działamy</span>
+      <h2>4 proste kroki do gotówki</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step reveal"><h4>Kontakt</h4><p>Dzwonisz lub wysyłasz formularz ze zdjęciami i danymi pojazdu.</p></div>
+      <div class="step reveal"><h4>Wycena</h4><p>Podajemy konkretną kwotę — często jeszcze tego samego dnia.</p></div>
+      <div class="step reveal"><h4>Spotkanie</h4><p>Przyjeżdżamy pod wskazany adres, oglądamy auto i podpisujemy umowę.</p></div>
+      <div class="step reveal"><h4>Gotówka</h4><p>Wypłacamy pieniądze i odbieramy pojazd. Formalności bierzemy na siebie.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMULARZ / KONTAKT -->
+<section class="quote" id="kontakt">
+  <div class="container quote-grid">
+    <div class="reveal">
+      <span class="section-tag">Kontakt</span>
+      <h2>Sprzedaj <span class="hl">ciężarówkę</span> już dziś</h2>
+      <p>Zadzwoń lub wypełnij formularz — oddzwonimy i podamy wycenę. Działamy 7 dni w tygodniu na Śląsku oraz w sąsiednich województwach.</p>
+      <a href="tel:+48508466662" class="phone-big">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#F2B705" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.81.36 1.6.7 2.34a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.74-1.27a2 2 0 0 1 2.11-.45c.74.34 1.53.57 2.34.7A2 2 0 0 1 22 16.92z"/></svg>
+        508 466 662
+      </a>
+      <p style="margin-top:14px;font-size:1.05rem;font-weight:700;">
+        <a href="mailto:skupciezarowek9@gmail.com" style="color:#fff;display:inline-flex;align-items:center;gap:10px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2B705" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          skupciezarowek9@gmail.com
+        </a>
+      </p>
+      <p style="margin-top:16px;font-size:.9rem;">📍 Śląsk i sąsiednie województwa &nbsp;•&nbsp; ⏰ Pon–Niedz 7:00–21:00</p>
+    </div>
+
+    <!-- Formularz wysyła zgłoszenia na skupciezarowek9@gmail.com przez FormSubmit.
+         Przy pierwszym wysłaniu przyjdzie e-mail aktywacyjny — trzeba kliknąć link, by potwierdzić. -->
+    <form action="https://formsubmit.co/skupciezarowek9@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="Nowe zgłoszenie – wycena ciężarówki">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" style="display:none">
+
+      <div class="form-row">
+        <div><label>Imię i nazwisko</label><input type="text" name="imie" placeholder="Jan Kowalski" required></div>
+        <div><label>Telefon</label><input type="tel" name="telefon" placeholder="600 000 000" required></div>
+      </div>
+      <div class="form-row">
+        <div><label>Marka</label><input type="text" name="marka" placeholder="np. MAN, Scania, DAF" required></div>
+        <div><label>Rok produkcji</label><input type="number" name="rok" placeholder="np. 2016" min="1980" max="2026"></div>
+      </div>
+      <div class="form-row">
+        <div><label>Przebieg (km)</label><input type="text" name="przebieg" placeholder="np. 650 000"></div>
+        <div><label>Stan pojazdu</label>
+          <select name="stan">
+            <option>Sprawny</option><option>Niesprawny</option><option>Powypadkowy</option><option>Bez przeglądu</option>
+          </select>
+        </div>
+      </div>
+      <div class="full"><label>Dodatkowe informacje</label><textarea name="wiadomosc" rows="3" placeholder="Opisz pojazd, dołącz dane do kontaktu..."></textarea></div>
+      <label class="consent">
+        <input type="checkbox" name="zgoda_rodo" value="tak" required>
+        <span>Wyrażam zgodę na przetwarzanie moich danych osobowych w celu obsługi zapytania i przygotowania wyceny, zgodnie z <a href="polityka-prywatnosci.html" target="_blank">polityką prywatności</a>.</span>
+      </label>
+      <button type="submit" class="btn btn-primary">Wyślij i otrzymaj wycenę</button>
+      <p class="form-note">Twoje dane są bezpieczne i wykorzystywane wyłącznie do kontaktu w sprawie skupu.</p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span>
+          Skup Aut Ciężarowych <span>Śląsk</span>
+        </div>
+        <p style="max-width:320px;">Profesjonalny skup samochodów ciężarowych, ciągników siodłowych i naczep. Najwyższe ceny i gotówka od ręki na Śląsku i w okolicach.</p>
+      </div>
+      <div>
+        <h4>Nawigacja</h4>
+        <a href="#oferta">Oferta</a>
+        <a href="#skup">Co skupujemy</a>
+        <a href="#onas">O nas</a>
+        <a href="#jak">Jak działamy</a>
+        <a href="#kontakt">Kontakt</a>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <a href="tel:+48508466662">📞 508 466 662</a>
+        <a href="mailto:skupciezarowek9@gmail.com">✉️ skupciezarowek9@gmail.com</a>
+        <a href="#">📍 Śląsk i okolice</a>
+        <a href="#">⏰ Pon–Niedz 7:00–21:00</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Skup Aut Ciężarowych Śląsk · Wszelkie prawa zastrzeżone</span>
+      <a href="polityka-prywatnosci.html">Polityka prywatności</a>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOAT CALL -->
+<a href="tel:+48508466662" class="float-call" aria-label="Zadzwoń">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.81.36 1.6.7 2.34a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.74-1.27a2 2 0 0 1 2.11-.45c.74.34 1.53.57 2.34.7A2 2 0 0 1 22 16.92z"/></svg>
+</a>
+
+<!-- COOKIE BANNER -->
+<div class="cookie-banner" id="cookieBanner">
+  <p>🍪 Ta strona używa plików cookies w celu zapewnienia prawidłowego działania oraz analizy ruchu. Korzystając z serwisu, akceptujesz naszą <a href="polityka-prywatnosci.html" target="_blank">politykę prywatności</a>.</p>
+  <div class="cookie-btns">
+    <button class="btn-decline" id="cookieDecline">Tylko niezbędne</button>
+    <button class="btn-accept" id="cookieAccept">Akceptuję</button>
+  </div>
+</div>
+
+<script>
+  // cookie banner (zapamiętuje wybór w localStorage)
+  (function(){
+    var banner=document.getElementById('cookieBanner');
+    try{
+      if(!localStorage.getItem('cookieChoice')){
+        setTimeout(function(){banner.classList.add('show');},900);
+      }
+    }catch(e){setTimeout(function(){banner.classList.add('show');},900);}
+    function choose(val){
+      try{localStorage.setItem('cookieChoice',val);}catch(e){}
+      banner.classList.remove('show');
+    }
+    document.getElementById('cookieAccept').addEventListener('click',function(){choose('accepted');});
+    document.getElementById('cookieDecline').addEventListener('click',function(){choose('declined');});
+  })();
+
+  // navbar scrolled
+  const header=document.getElementById('header');
+  window.addEventListener('scroll',()=>{header.classList.toggle('scrolled',window.scrollY>30);});
+  // burger
+  const burger=document.getElementById('burger'),navLinks=document.getElementById('navLinks');
+  burger.addEventListener('click',()=>navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+
+  // reveal on scroll
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('show'),i*60);io.unobserve(e.target);}});
+  },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // animated counters
+  const counters=document.querySelectorAll('.num');
+  const cIO=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const el=e.target,target=+el.dataset.target,suffix=el.dataset.suffix||'';
+        let cur=0;const step=Math.max(1,Math.ceil(target/60));
+        const t=setInterval(()=>{cur+=step;if(cur>=target){cur=target;clearInterval(t);}el.textContent=cur.toLocaleString('pl-PL')+suffix;},20);
+        cIO.unobserve(el);
+      }
+    });
+  },{threshold:.5});
+  counters.forEach(c=>cIO.observe(c));
+</script>
+</body>
+</html>
